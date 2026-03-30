@@ -1,0 +1,18 @@
+app = "proluncher"
+primary_region = "nrt" # 도쿄 리전 추천 (SJC보다 한국에서 빠름)
+
+[vm]
+  cpu_kind = "performance"
+  cpus = 16
+  memory_mb = 131072 # 128GB
+
+[[mounts]]
+  source = "processing_storage"
+  destination = "/data" # 500GB 볼륨이 연결될 위치
+
+[[services]]
+  internal_port = 8444
+  protocol = "tcp"
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443 # 브라우저에서 https://내주소 로 바로 접속 가능
